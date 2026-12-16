@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164E63}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Tavis Rudd},
+pdftitle={Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Hset}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\miss}{\mathcal L}
+\title{Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A verifier can inspect nine sites across four registers of four sites
+each. Should it inspect two registers completely or three in part?
+We study this decision for a pure absolutely maximally entangled target
+on an even number of sites. The source may entangle the registers.
+Its only constraint concerns the distribution of how many registers
+would fail an ideal test against the target. The verifier does not
+observe this count. We prove that at most two allocations of any total
+site budget suffice for optimal detection at every false-alarm level.
+A mixture of one-site errors gives a matching bound against joint
+measurements whose individual outcome effects respect the budget.
+Even when every alternative is orthogonal to the target product,
+a single allocation up to permutation need not suffice.
+\end{abstract}
+
+\section{How many registers should we inspect?}\label{sec:question}
+Consider four registers of four qutrits each. In each register we want
+the state
+\[
+ \ket{\psi}=\frac13\sum_{x,y\in\mathbb F_3}\ket{x,y,x+y,x-y}.
+\]
+Any two of the four linear forms determine \(x,y\), as do the other
+two. Tracing out either pair therefore leaves the maximally mixed state
+on the remaining pair. Some errors leave every one-site and two-site reduction unchanged. On three sites we can already detect any orthogonal error with
+probability at least \(3/4\) by choosing the omitted site uniformly
+and testing the support of the target reduction.
+
+Suppose we can inspect nine sites in all. Compare two ways to spend
+them. Choose two registers uniformly and test both in full, leaving
+one site unused. Or choose three registers uniformly and test three
+sites of each. Reject on the first detection. Suppose ideal projections onto the target in
+all four registers would give exactly \(j\) failures with certainty.
+The worst probabilities of missing every error are
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Sites per register, in random order & \(j=1\) & \(j=2\) & \(j=3\)\\
+\midrule
+\(4,4,0,0\) & \(1/2\) & \(1/6\) & \(0\)\\
+\(3,3,3,0\) & \(7/16\) & \(5/32\) & \(13/256\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Spreading the tests wins at two errors. At three errors the two full
+tests cannot both miss. We will show why these are the only two rows
+we need, even if the verifier can measure sites from different
+registers together.
+
+\subsection{The decision problem}\label{sec:model}
+Fix a pure absolutely maximally entangled (AME) state on \(n=2m\)
+sites of dimension \(q\), with \(m,q\ge2\). Thus every reduction on
+at most \(m\) sites is maximally mixed. Write \(P=\proj{\psi}\)
+and \(Q=\id-P\). The null state on \(N\ge1\) registers is \(P^{\otimes N}\).
+To describe the alternative, imagine measuring \(P,Q\) on every register.
+Let \(J\subseteq[N]\) be the set of \(Q\) outcomes and let \(j=|J|\).
+The verifier does not receive these outcomes. The source may supply
+\emph{any} joint state whose law \(\pi\) of \(j\) belongs to a specified
+nonempty compact convex set \(\Cset\) of probability vectors on
+\(\{0,\ldots,N\}\). In particular, a definite count allows coherent
+superpositions of different error locations.
+
+An effect is supported on \(S\) if it acts as identity outside \(S\),
+that is, it has the form \(A_S\otimes\id_{S^c}\).
+Each outcome of the measurement, including any recorded choices, must
+have an effect supported on at most \(B\) of the \(Nn\) sites. Different
+outcomes may use different sites. Classical processing of this record
+is unrestricted. For continuous outcomes the condition applies to the
+density of the POVM almost everywhere, as specified in
+Section~\ref{sec:patterns}. We count sites in each effect. A bound on
+the size of a circuit implementing the measurement would be a different
+constraint.
+
+A false alarm is rejection of the null. We maximize the least rejection
+probability over all alternatives, at false-alarm probability at most
+\(\alpha\in[0,1]\). On one register orthogonal to the target, the optimal guaranteed
+detection probability at zero false alarm with \(h\) sites is
+\[
+ v(h)=\begin{cases}0&0\le h\le m,\\ h/n&m<h\le n.\end{cases}
+\]
+For an allocation \(h=(h_1,\ldots,h_N)\) of nonnegative integer sizes
+at most \(n\) with \(\sum_i h_i\le B\), the worst-case miss
+probability of our tests at count \(j\) after uniform permutation is
+\begin{equation}\label{eq:miss}
+ L_j(h)=\binom Nj^{-1}\sum_{\substack{J\subseteq[N]\\|J|=j}}
+                   \prod_{i\in J}(1-v(h_i)),\qquad L_0(h)=1.
+\end{equation}
+
+\begin{theorem}[Two allocations]\label{thm:two-allocations}
+Write the integer budget \(0\le B\le Nn\) as \(B=an+b\), \(0\le b<n\).
+Form a list \(\Hset\) of at most two rows, padding each with zeros.
+\begin{enumerate}
+\item Give \(a\) registers \(n\) sites each.
+\item If \(b>0\), \(a<N\) and \((a+1)(m+1)\le B\), start with \(a+1\) full
+registers and remove \(n-b\) sites, taking as many as possible from
+the last register, then the preceding one, and so on, always leaving
+at least \(m+1\) in each.
+\end{enumerate}
+Let \(\lambda\) range over probability distributions on \(\Hset\). Set
+\begin{equation}\label{eq:value}
+ V=\min_\lambda\ \max_{\pi\in\Cset}
+        \sum_{h\in\Hset}\lambda_h\sum_{j=0}^N\pi_j L_j(h).
+\end{equation}
+The optimal worst-case detection probability is \(1-(1-\alpha)V\).
+An optimal verifier draws a minimizing row, permutes it uniformly,
+runs the tests of Lemma~\ref{lem:one-copy} independently and rejects
+on any detection.
+If all pass, it rejects with probability \(\alpha\).
+One alternative bounds the performance of every allowed measurement
+at every \(\alpha\) for this budget. There are instances in which neither
+single allocation, even up to permutation, suffices for any \(\alpha<1\).
+\end{theorem}
+
+The verifier in the theorem uses separate tests. Its competitor can
+couple registers in a single measurement and even change the allocation
+with the outcome. One error state on a single register hides a fraction \(1-v(h)\) of the null on \emph{every}
+set of \(h\) sites. We can place this state on a random set of registers
+before knowing which measurement the verifier will choose. This gives
+the converse. The reduction to two rows then rests on a transfer of
+sites that never increases the miss probability at any count.
+
+\subsection{Related work}\label{sec:related}
+Zhu and Hayashi~\cite[Sections V--VI]{ZH} test all but one of a
+permutation-invariant collection of systems to certify the remaining
+system. Their occupation numbers give an exact instance of
+\eqref{eq:miss}. With one register untouched and a common miss factor
+\(x\) on the rest, the expression for \(j\ge1\) is
+\[
+ \frac{N-j}{N}x^j+\frac{j}{N}x^{j-1},
+\]
+according as the untouched register is good or bad. Li, Zhu and
+Hayashi~\cite[Methods, Eqs.~(23)--(27)]{LZH} realize every exchangeable
+binary error law and describe the one-sided tests that produce the
+observed failures. Here we decide whether to reject the whole input.
+The budget determines which miss factors can be combined, and the
+converse must also cover measurements without separate binary outcomes
+on the registers.
+
+A total charge for coordinates observed across samples appears in
+adaptive sensing. Castro, Lugosi and Savalle~\cite[Eq.~(1)]{CLS}
+use such a constraint to study correlation detection in Gaussian
+samples. In our setting, the one-register tradeoff starts with the
+complementary marginal tests of~\cite[Propositions 4.7 and C.2]{Rudd}
+at \(h=m+1\). We give the full argument for every \(h\), including
+the error state needed for a joint measurement.
+
+\section{What one register can hide}\label{sec:one}
+Write \(\rho_S\) for the reduction of a state \(\rho\) to a set \(S\)
+of sites. The \emph{support test} on \(S\) has pass operator equal to the
+projector onto the range of \(P_S\), extended by identity elsewhere.
+Throughout, inequalities between Hermitian operators are in the
+positive semidefinite order.
+
+\begin{lemma}[Matching tests and errors]\label{lem:one-copy}
+For each \(0\le h\le n\) there is a random choice of a support test
+on \(h\) sites whose mean pass operator satisfies
+\begin{equation}\label{eq:test}
+ P\le A_h\le P+(1-v(h))Q.
+\end{equation}
+There is a single density operator \(\tau\) supported on the range of
+\(Q\) such that
+\begin{equation}\label{eq:error}
+ \tau_S\ge (1-v(|S|))P_S\qquad\text{for every }S.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each site \(i\), let \(U_i\) cyclically shift its basis vectors.
+Set \(\tau=n^{-1}\sum_i U_i P U_i^*\). Each shifted vector is
+orthogonal to \(\psi\) since its overlap is the normalized trace of a
+shift. On at most \(m\) sites even a shift within the observed set
+leaves the maximally mixed state unchanged. On a larger set \(S\)
+keep only terms with \(i\notin S\). These terms give
+\eqref{eq:error}.
+
+For \(h\le m\) the support test always passes. At \(h=n\) use \(P\).
+It remains to construct a test when \(h=m+r\), \(1\le r<m\).
+Split the sites into halves \(D,E\) of size \(m\) and fix a cyclic
+ordering on each. Choose one of the \(2m\) starting sites uniformly.
+Test the \(r\) consecutive sites starting there in its half, together
+with the entire opposite half.
+
+\paragraph{One half at a time.}
+Choose a basis of local matrices orthonormal for
+\(q^{-1}\Tr(X^*Y)\), with identity first. Apply the tensor products
+of these matrices on \(D\) to \(\psi\). Maximal mixing on \(D\)
+makes the resulting \(q^{2m}\) vectors orthonormal, hence a basis
+of the full space. A vector has footprint \(F\subseteq D\) where
+its factors differ from identity. Only \(\psi\) has empty footprint.
+
+For an interval \(R\subset D\), the test on \(E\cup R\) passes every
+basis vector with footprint disjoint from \(R\). Its defining matrices
+act only on the untested sites, so they commute with the pass projector
+that fixes \(\psi\). There are \(q^{2(m-r)}\) such vectors. The untested
+sites have maximally mixed reduction of rank \(q^{m-r}\), so by Schmidt
+decomposition the tested reduction has the same rank. Extending its
+support projector by identity gives rank \(q^{2(m-r)}\). This accounts
+for the entire pass space.
+
+\paragraph{Combining the two bases.}
+On \(\psi^\perp\) write \(A_h=X+Y\), where \(X\) sums the pass
+projectors for intervals starting in \(D\), each with weight \(1/n\),
+and \(Y\) sums those starting in \(E\) with the same weight.
+The first basis diagonalizes \(X\). Its eigenvalue \(x_F\) is the
+number of intervals contained in \(D\setminus F\), divided by \(n\).
+The second basis gives eigenvalues \(y_G\) for \(Y\).
+
+If \(|F|+|G|\le m\), the corresponding vectors in the two bases
+are orthogonal. Their inner product is a normalized trace on their
+combined footprint, with at least one traceless factor. Otherwise put
+\(i=m-|F|\), \(j=m-|G|\). Then \(i+j\le m-1\). A proper subset
+of \(i\) sites on a circle contains at most \((i-r+1)_+\) intervals
+of length \(r\), by splitting it into consecutive runs. Thus
+\[
+ x_F+y_G\le\frac{(i-r+1)_++(j-r+1)_+}{n}
+             \le\frac{m-r}{n}=:c,
+ \qquad u_+=\max(u,0).
+\]
+Consequently the spectral subspaces \(X>s\) and \(Y>c-s\) are
+orthogonal for every \(0\le s\le c\). Each operator has spectrum
+in \([0,c]\), by the same interval count. Integrating the sum of the
+two spectral projections gives
+\[
+ X+Y=\int_0^c\!\left(\mathbf1_{X>s}+\mathbf1_{Y>c-s}\right)\,ds
+       \le c\id .
+\]
+This step allows the two halves to have different eigenbases.
+Every pass projector fixes \(\psi\), so the off-diagonal blocks
+between \(P\) and \(Q\) vanish. Since \(c=1-h/n\), this proves
+\eqref{eq:test}.
+\end{proof}
+
+\section{From joint measurements to allocations}\label{sec:patterns}
+For the moment keep the error locations. Write \(P_J\) for the tensor
+product with factor \(Q\) on \(J\subseteq[N]\) and \(P\) elsewhere.
+The law of the error pattern for a state \(\sigma\) is
+\(w_J=\Tr(P_J\sigma)\). We allow any nonempty compact convex set
+\(\mathcal W\) of such laws and all states realizing them. Define
+\[
+ d(h,J)=\prod_{i\in J}(1-v(h_i)).
+\]
+Let \(\mathcal A\) contain all feasible allocations, including their
+different orders. For now the verifier may randomize over all of them.
+
+\begin{lemma}[The allocation game]\label{lem:patterns}
+Let \(V_*\) be the minimum over distributions \(\lambda\) on
+\(\mathcal A\) of
+\[
+ \max_{w\in\mathcal W}\sum_{h,J}\lambda_h w_J d(h,J).
+\]
+The optimal worst-case detection probability is \(1-(1-\alpha)V_*\).
+There is an allowed alternative \(\sigma_*\) such that the full outcome
+laws \(\mu_0,\mu_1\) under the null and \(\sigma_*\) satisfy
+\(\mu_1\ge V_*\mu_0\) for every permitted measurement.
+\end{lemma}
+
+\begin{proof}
+For fixed \(h\), sample the tests of Lemma~\ref{lem:one-copy}
+independently and accept only if they all pass. The mean pass operator
+satisfies
+\begin{equation}\label{eq:pass-product}
+ \bigotimes_i A_{h_i}
+ \ \le\ \bigotimes_i\bigl(P+(1-v(h_i))Q\bigr)
+ \ =\ \sum_J d(h,J)P_J .
+\end{equation}
+The product on the left follows from independent choices by the
+verifier. The state on which we evaluate the inequality may be
+entangled. Average over a minimizing \(\lambda\) and reject with
+probability \(\alpha\) on a pass. This gives the claimed guarantee.
+
+For the converse choose \(w^*\in\mathcal W\) for which
+\(\sum_J w^*_J d(h,J)\ge V_*\) for every \(h\).
+To see existence, the payoff vectors
+\((\sum_J w_Jd(h,J))_{h\in\mathcal A}\) form a compact convex set.
+If it missed the closed orthant of vectors with every entry at least
+\(V_*\), strict separation would give a linear functional with maximum
+on the set strictly below its infimum on that orthant. Its coefficients
+must be nonnegative. Normalizing their sum to one gives a distribution
+on allocations with worst miss below \(V_*\), a contradiction.
+
+Draw \(J\) with law \(w^*\) and place \(\tau\) on its registers and
+\(P\) on all others. The mixture \(\sigma_*\) has exactly the required
+pattern law because \(\tau\) is orthogonal to \(P\). For any allowed
+set of sites \(S\), let \(S_i\) be its part in register \(i\) and
+\(h_i=|S_i|\). Applying \eqref{eq:error} on each factor gives
+\begin{equation}\label{eq:domination}
+ (\sigma_*)_S\ \ge\
+ \left(\sum_J w^*_J d(h,J)\right)\bigotimes_i P_{S_i}
+ \ \ge\ V_*(P^{\otimes N})_S .
+\end{equation}
+In particular the same state works for every possible \(S\).
+
+For an outcome effect supported on \(S\), take its expectation using
+\eqref{eq:domination}. The effect may act jointly across \(S\).
+Since the inequality holds separately for each outcome, even with
+different \(S\), it gives \(\mu_1\ge V_*\mu_0\).
+For a general POVM \(E\), use its finite trace measure
+\(\xi(T)=\Tr E(T)\). The matrix entries are absolutely continuous
+with respect to \(\xi\). Their density \(dE/d\xi\) is positive almost
+everywhere, as one sees by testing a countable dense set of vectors.
+We impose the support restriction on this density almost everywhere
+and integrate the same inequality. A restriction on individual points
+alone would impose no condition on an atomless measurement.
+
+Classical processing preserves the inequality. In particular if
+null acceptance is at least \(1-\alpha\), acceptance on \(\sigma_*\)
+is at least \(V_*(1-\alpha)\).
+\end{proof}
+
+\paragraph{Simulating the record.}
+If \(V_*<1\),
+write \(\mu_1=V_*\mu_0+(1-V_*)\nu\) for a probability law \(\nu\).
+A binary test that always passes the null and detects \(\sigma_*\)
+with probability \(1-V_*\) can simulate the whole record by drawing
+from \(\mu_0\) on a pass and from \(\nu\) on detection. At \(V_*=1\)
+the two laws coincide. Conversely, against any fixed alternative one
+can thin the detections of the optimal zero-false-alarm verifier to
+probability \(1-V_*\). The thinning probability may depend on the
+alternative.
+
+\section{Why two rows suffice}\label{sec:two}
+We use permutation averaging as in the occupation calculation
+of~\cite[Section V]{ZH}. For our count promise take \(\mathcal W\)
+to consist
+of the pattern laws \(w\) with
+\((\sum_{|J|=j} w_J)_{j=0}^N\in\Cset\).
+This set is invariant under permutations. Averaging any distribution
+of allocations over all permutations cannot increase its worst miss,
+since each permutation faces the same set of laws. On a uniformly
+permuted allocation the expected value of \(d(h,J)\) for any fixed
+pattern of size \(j\) is \(L_j(h)\). Every \(\pi\in\Cset\) is possible,
+for example by placing the errors uniformly conditional on the count.
+Thus the game in Lemma~\ref{lem:patterns} now has payoffs
+\(\sum_j\pi_j L_j(h)\).
+
+One can also read \eqref{eq:miss} as sampling without replacement.
+Independently mark slot \(i\) with probability \(v(h_i)\) and let
+\(K\) be the number of marks. A uniform \(j\)-subset avoids every
+mark with probability
+\begin{equation}\label{eq:avoid}
+ L_j(h)=\E\left[\binom{N-K}{j}\bigg/\binom Nj\right].
+\end{equation}
+Conditioning first on the subset gives \eqref{eq:miss}, and conditioning
+first on the marks gives \eqref{eq:avoid}. The marks are auxiliary
+random variables. They require no observation of the source.
+
+\begin{lemma}[Concentration of sites]\label{lem:transfer}
+For each feasible allocation \(h\) there is a single row
+\(h'\in\Hset\) with \(L_j(h')\le L_j(h)\) for all \(0\le j\le N\).
+\end{lemma}
+
+\begin{proof}
+Set all sizes at most \(m\) to zero, leaving the payoffs unchanged.
+Call a remaining positive slot active. For two active sizes, transfer
+sites from the smaller to the larger without exceeding \(n\). Keep
+the smaller active or empty it completely. To see the effect of
+this operation use the affine miss factors \(x=1-h_i/n\) and
+\(y=1-h_k/n\) for these two slots. In the numerator of
+\eqref{eq:miss} their contribution is given by
+\[
+ e_j+(x+y)e_{j-1}+xy\,e_{j-2},
+\]
+where \(e_\ell\) is the elementary symmetric sum of degree \(\ell\)
+in all other miss factors, zero outside its range. The transfer fixes
+\(x+y\) and decreases \(xy\), so it can only decrease each numerator.
+
+If an entire slot must be distributed among several larger ones,
+keep using the affine formula through the intermediate sizes below
+\(m+1\). This calculation compares the endpoints only. At the start
+the slot is active and at the end its size is zero, where the affine
+miss factor is again correct.
+
+If at most \(a\) slots are active, fill \(a\) slots to capacity to
+obtain the first row. Otherwise, whenever more than \(a+1\) are
+active, empty a smallest slot into the others. They have total
+capacity at least \((a+1)n>B\), so there is room. If \(b=0\), empty
+one further slot into the remaining \(a\), whose capacity equals \(B\),
+and use the first row.
+
+For \(b>0\) we now have \(a+1\) active slots, so the second row is
+feasible. Spend any unused sites on those slots. Transfer sites from
+smaller to larger slots until at most one size lies strictly between
+\(m+1\) and \(n\). Each transfer can be continued until a slot hits
+one of the bounds. This gives the second row up to permutation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-allocations}]
+Apply Lemma~\ref{lem:transfer} to each allocation before permuting
+it. This can only lower the miss probability for every count law.
+Thus \(V_*=V\), and Lemma~\ref{lem:patterns} proves the formula
+and the common alternative assertion. The following example proves
+necessity of both rows.
+\end{proof}
+
+\begin{example}[Nine sites and zero overlap]\label{ex:orthogonal}
+For the four registers of the introduction, the miss factors are
+\((0,0,1,1)\) and \((1/4,1/4,1/4,1)\).
+Their normalized elementary symmetric sums give the opening table.
+The table is sharp for each entry. Place \(j\) copies of \(\tau\)
+uniformly to get the matching lower bound from \eqref{eq:domination}
+with this fixed pattern law.
+
+If the only uncertainty is whether there are two or three errors,
+the two-error column is worse for both rows. Spreading still wins.
+Now suppose the count law is any mixture of the following two laws.
+Under the first there are two errors for certain. Under the second
+there is one with probability \(3/10\) and three otherwise.
+Neither law permits zero errors, so every allowed state is orthogonal
+to the null. The endpoint misses are
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Sites per register & Two errors & One or three errors\\
+\midrule
+\(4,4,0,0\) & \(1/6\) & \(3/20\)\\
+\(3,3,3,0\) & \(5/32\) & \(427/2560\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the last entry is
+\((3/10)(7/16)+(7/10)(13/256)\). Increasing the weight of the first
+row raises the first column and lowers the second. The two misses
+agree at weight \(81/209\) on the first row, giving \(V=67/418\).
+This is strictly below the larger entry in either row.
+
+Even a joint measurement confined to permutations of any one size
+pattern cannot attain this value. Choose the row that dominates the
+pattern in Lemma~\ref{lem:transfer}. Take its worse column and place
+the errors uniformly conditional on the count. On every region with
+the specified sizes, the first inequality in \eqref{eq:domination}
+then holds with a factor at least that column entry. This proves strict
+loss at every \(\alpha<1\). What is necessary is variation in support
+sizes. The argument imposes no particular implementation of the
+randomness.
+\end{example}
+
+\section{What the promise changes}\label{sec:promises}
+The miss \(L_j(h)\) decreases weakly with \(j\). Couple all uniform
+subsets as initial segments of one random order in \eqref{eq:avoid}.
+Thus if \(\Cset\) contains a law whose upper tails are no larger
+than those of every other allowed law, it is worst for every allocation.
+This includes the promise of at least \(j\) errors, with the worst law
+concentrated at \(j\).
+
+\begin{corollary}[One switch]\label{cor:switch}
+As the promised minimum count increases, one can choose optimal rows
+with at most one switch, from the second row to the first. Suppose both rows exist,
+\(2\le b\le m\), and \(M=N-a\). For \(1\le j\le M\) the second row
+is at least as good as the first exactly when
+\[
+ j\le 1+\frac{M b}{b+(m-1)(m-b+1)/n}.
+\]
+At \(j=M+1\) the first row wins strictly. For larger counts both miss
+probabilities are zero.
+\end{corollary}
+
+\begin{proof}
+If \(b>m\), the second row simply adds a test on \(b\) sites to
+the first. Otherwise, when both rows exist, let \(y_i\) be the miss
+factors on the \(a+1\) active slots of the second. Their sum is
+\(1-b/n\). The generating polynomial for the differences of the
+numerators in \eqref{eq:miss}, second row minus first, is
+\[
+ (1+z)^{M-1}\left[\prod_i(1+y_i z)-(1+z)\right]
+ =(1+z)^{M-1}\left[-\frac bn z+\sum_{\ell\ge2}e_\ell(y)z^\ell\right].
+\]
+For \(1\le j\le M\), divide the coefficient of degree \(j\) by
+\(\binom{M-1}{j-1}\). The negative term becomes the constant \(-b/n\).
+For \(\ell=2\) the multiplier of \(e_2(y)\) is
+\((j-1)/(M-j+1)\). In general the multiplier is zero for \(j<\ell\)
+and then a product of \(\ell-1\) increasing ratios
+\((j-s)/(M-j+s)\) for \(1\le s<\ell\). Hence the sign can change
+only from negative to positive. Above \(M\) the first row never misses.
+
+For \(2\le b\le m\) only two active slots have positive miss factors,
+\((m-1)/n\) and \((m-b+1)/n\). Substitution gives the threshold.
+The polynomial has positive coefficient at degree \(M+1\) and no
+higher terms. For \(b=1\) the third positive factor \(1/n\) adds a
+cubic term inside the brackets, already covered by the sign argument.
+\end{proof}
+
+For a register with reduced state \(\rho_i\), its infidelity is the
+probability \(\Tr(Q\rho_i)=1-\Tr(P\rho_i)\) of an ideal failure.
+
+\begin{corollary}[Tails and means]\label{cor:promises}
+Fix \(0\le\delta\le1\). If the count law must stochastically dominate
+\(\operatorname{Bin}(N,\delta)\), then
+\[
+ V=\min_{h\in\Hset}\prod_i(1-\delta v(h_i)).
+\]
+The same formula holds for independent registers each of infidelity
+at least \(\delta\). If instead only the mean count is at least
+\(N\delta\), then
+\[
+ V=1-\delta+\delta\min_{h\in\Hset}L_N(h).
+\]
+This second formula also holds for arbitrary joint states with
+infidelity at least \(\delta\) in each register.
+\end{corollary}
+
+\begin{proof}
+For the first promise the binomial law itself is worst. Generate its
+pattern by independent errors of probability \(\delta\). Taking the
+expectation of \(d(h,J)\) gives the displayed product. Independent
+registers of infidelity at least \(\delta\) satisfy the tail bounds
+by coupling the error indicators with independent uniform variables.
+The witness \(((1-\delta)P+\delta\tau)^{\otimes N}\) belongs to this
+smaller class and gives the same converse.
+
+For the mean promise, condition on the marks in \eqref{eq:avoid}.
+Whenever there is a mark, a uniform \(j\)-subset includes the first
+mark with probability \(j/N\). Consequently
+\[
+ 1-L_j(h)\ge \frac jN(1-L_N(h)).
+\]
+Averaging gives the claimed miss bound. The mixture
+\((1-\delta)P^{\otimes N}+\delta\tau^{\otimes N}\)
+puts all its mass at the two endpoint counts and attains the bound
+against the optimal tests. It gives the matching converse by
+\eqref{eq:domination}. Every register in this mixture has infidelity
+\(\delta\), and individual lower bounds imply the mean constraint
+by linearity. Zhu and Hayashi~\cite[Adversarial scenario]{ZHshort}
+use a mixture of two product branches to illustrate correlated errors.
+Here the endpoint mixture is least favorable for the mean promise.
+\end{proof}
+
+With only the marginal guarantee, inspecting a single register in
+full already achieves the best possible zero-alarm detection
+probability \(\delta\) once \(B\ge n\). In the opening example this
+takes just four of the nine available sites. All registers can fail
+together. With independent errors, each additional full test instead
+multiplies the miss probability by \(1-\delta\) in the worst case.
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{99}
+\bibitem{CLS}
+Rui M. Castro, G\'abor Lugosi and Pierre-Andr\'e Savalle,
+\emph{Detection of Correlations with Adaptive Sensing},
+\href{https://arxiv.org/abs/1311.5366v2}{arXiv:1311.5366v2}.
+
+\bibitem{LZH}
+Zihao Li, Huangjun Zhu and Masahito Hayashi,
+\emph{Robust and efficient verification of graph states in blind
+measurement-based quantum computation},
+\href{https://arxiv.org/abs/2305.10742v2}{arXiv:2305.10742v2}.
+
+\bibitem{Rudd}
+Tavis Rudd, \emph{Robust Local-Unitary Rigidity of Stabilizer AME States},
+v0.12.0, \href{https://doi.org/10.5281/zenodo.25210019}{Zenodo 25210019}.
+
+\bibitem{ZHshort}
+Huangjun Zhu and Masahito Hayashi,
+\emph{Efficient Verification of Pure Quantum States in the Adversarial Scenario},
+\href{https://arxiv.org/abs/1909.01900v2}{arXiv:1909.01900v2}.
+
+\bibitem{ZH}
+Huangjun Zhu and Masahito Hayashi,
+\emph{General framework for verifying pure quantum states in the
+adversarial scenario},
+\href{https://arxiv.org/abs/1909.01943v2}{arXiv:1909.01943v2}.
+\end{thebibliography}
+\end{document}
