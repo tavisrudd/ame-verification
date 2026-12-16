@@ -1,5 +1,7 @@
 # Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25306415-blue.svg)](https://doi.org/10.5281/zenodo.25306415) · Originally published 2026-12-16 ([10.5281/zenodo.25306416](https://doi.org/10.5281/zenodo.25306416))
+
 Tavis Rudd · December 2026
 
 [Read the paper (PDF)](https://tavisrudd.github.io/ame-verification/main.pdf) · [Source](main.tex)
