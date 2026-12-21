@@ -1,0 +1,196 @@
+% sec:question
+\ReaderSymbol{sec:question}{\psi}{Target vector}{Pure state}{The desired state of one register. In the opening example it is an equal superposition of nine basis vectors.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{\psi}
+\ReaderSymbol{sec:question}{x}{First input}{Field element}{The first qutrit label in the sum, ranging over the three residues modulo three.}{}{sec:question}
+\ReaderSymbol{sec:question}{y}{Second input}{Field element}{The second qutrit label, independent of the first in the sum over basis vectors.}{}{sec:question}
+\ReaderSymbol{sec:question}{\mathbb F_3}{Three-element field}{Finite field}{Addition and subtraction in the four qutrit labels are modulo three.}{}{sec:question}
+\ReaderSymbol{sec:question}{j}{Failure count}{Integer}{The number of registers that would fail an ideal test. The verifier does not observe it.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{j}
+\ReaderUse{sec:promises}{sec:question}{j}
+\ReaderSymbol{sec:question}{n}{Register size}{Even integer}{Each register has $n=2m$ sites.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{n}
+\ReaderUse{sec:two}{sec:question}{n}
+\ReaderUse{sec:promises}{sec:question}{n}
+\ReaderSymbol{sec:question}{m}{Half a register}{Integer}{Half the site count, at least two. Every reduction on at most this many sites is maximally mixed.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{m}
+\ReaderUse{sec:two}{sec:question}{m}
+\ReaderUse{sec:promises}{sec:question}{m}
+\ReaderSymbol{sec:question}{q}{Local dimension}{Integer}{Dimension of the state space at each site, at least two.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{q}
+\ReaderSymbol{sec:question}{P}{Target projector}{Orthogonal projector}{The rank-one projection onto the desired state of a single register.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{P}
+\ReaderUse{sec:patterns}{sec:question}{P}
+\ReaderUse{sec:promises}{sec:question}{P}
+\ReaderSymbol{sec:question}{Q}{Failure projector}{Orthogonal projector}{The complement of the target projector, corresponding to failure of an ideal test.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{Q}
+\ReaderUse{sec:patterns}{sec:question}{Q}
+\ReaderUse{sec:promises}{sec:question}{Q}
+\ReaderSymbol{sec:question}{\id}{Identity}{Operator}{The identity on the indicated sites or the full register when no sites are specified.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{\id}
+\ReaderSymbol{sec:question}{N}{Register count}{Positive integer}{The number of copies requested. The supplied registers can be entangled.}{}{sec:question}
+\ReaderUse{sec:patterns}{sec:question}{N}
+\ReaderUse{sec:two}{sec:question}{N}
+\ReaderUse{sec:promises}{sec:question}{N}
+\ReaderSymbol{sec:question}{J}{Failure pattern}{Set of indices}{The set of registers on which the ideal measurement would give the failure outcome.}{}{sec:question}
+\ReaderUse{sec:patterns}{sec:question}{J}
+\ReaderUse{sec:two}{sec:question}{J}
+\ReaderUse{sec:promises}{sec:question}{J}
+\ReaderSymbol{sec:question}{\pi}{Count law}{Probability vector}{The distribution of the number of failures in the ideal measurement.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{\pi}
+\ReaderSymbol{sec:question}{\pi_j}{Count probability}{Probability}{The probability that exactly $j$ registers would fail the ideal test.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{\pi_j}
+\ReaderSymbol{sec:question}{\Cset}{Allowed count laws}{Compact convex set}{The nonempty family of failure-count distributions permitted for the alternative.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{\Cset}
+\ReaderUse{sec:promises}{sec:question}{\Cset}
+\ReaderSymbol{sec:question}{S}{Observed sites}{Set}{An outcome effect acts as identity on all sites outside this set.}{}{sec:question}
+\ReaderUse{sec:patterns}{sec:question}{S}
+\ReaderSymbol{sec:question}{A_S}{Local effect}{Operator}{The part of a measurement effect acting on the chosen sites.}{}{sec:question}
+\ReaderSymbol{sec:question}{B}{Site budget}{Integer}{The maximum number of sites on which any one recorded outcome may act nontrivially.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{B}
+\ReaderUse{sec:promises}{sec:question}{B}
+\ReaderSymbol{sec:question}{\alpha}{False-alarm limit}{Probability}{The largest allowed probability of rejecting the product of perfect targets.}{}{sec:question}
+\ReaderUse{sec:patterns}{sec:question}{\alpha}
+\ReaderUse{sec:two}{sec:question}{\alpha}
+\ReaderSymbol{sec:question}{v}{Single-register guarantee}{Function}{At zero false alarm the best guaranteed detection of an orthogonal error is zero up to half the sites, then the inspected fraction.}{}{sec:question}
+\ReaderUse{sec:one}{sec:question}{v}
+\ReaderUse{sec:patterns}{sec:question}{v}
+\ReaderUse{sec:two}{sec:question}{v}
+\ReaderUse{sec:promises}{sec:question}{v}
+\ReaderSymbol{sec:question}{h}{Inspection size or row}{Site count or allocation}{For one register this counts inspected sites. In the allocation game it denotes the entire vector of such counts.}{}{sec:question}
+\ReaderSymbol{sec:question}{h_i}{Size at a register}{Integer}{The number of sites assigned to register $i$, between zero and the register size.}{}{sec:question}
+\ReaderUse{sec:patterns}{sec:question}{h_i}
+\ReaderUse{sec:two}{sec:question}{h_i}
+\ReaderUse{sec:promises}{sec:question}{h_i}
+\ReaderSymbol{sec:question}{i}{Register index}{Integer}{Indexes a register or the corresponding slot in an allocation.}{}{sec:question}
+\ReaderUse{sec:patterns}{sec:question}{i}
+\ReaderUse{sec:two}{sec:question}{i}
+\ReaderUse{sec:promises}{sec:question}{i}
+\ReaderSymbol{sec:question}{L_j}{Miss probability}{Function of the allocation}{After a uniform permutation, the worst chance of missing every error when the ideal failure count is $j$.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{L_j}
+\ReaderUse{sec:promises}{sec:question}{L_j}
+\ReaderSymbol{sec:question}{L_0}{No failures}{Probability}{When the count is zero every support test passes.}{}{sec:question}
+\ReaderSymbol{sec:question}{a}{Full-register quotient}{Integer}{The number of whole registers the site budget can cover, rounding down.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{a}
+\ReaderUse{sec:promises}{sec:question}{a}
+\ReaderSymbol{sec:question}{b}{Budget remainder}{Integer}{Sites left over after filling as many whole registers as possible.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{b}
+\ReaderUse{sec:promises}{sec:question}{b}
+\ReaderSymbol{sec:question}{\Hset}{Candidate allocations}{Set of rows}{The full-register row and, when feasible, the row using one more active register. Unused slots have size zero.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{\Hset}
+\ReaderUse{sec:promises}{sec:question}{\Hset}
+\ReaderSymbol{sec:question}{\lambda}{Mixing law}{Probability vector}{The distribution used to draw a row from the list of at most two allocations.}{}{sec:question}
+\ReaderSymbol{sec:question}{\lambda_h}{Row weight}{Probability}{The chance of choosing allocation $h$ before randomly permuting the registers.}{}{sec:question}
+\ReaderSymbol{sec:question}{V}{Optimal miss}{Game value}{The smallest worst-case miss at zero false alarm for the given budget and count constraint.}{}{sec:question}
+\ReaderUse{sec:two}{sec:question}{V}
+\ReaderUse{sec:promises}{sec:question}{V}
+\ReaderSymbol{sec:question}{h_1}{First slot}{Integer}{The number of sites assigned to the first register.}{}{sec:question}
+\ReaderSymbol{sec:question}{h_N}{Last slot}{Integer}{The number of sites assigned to the last register.}{}{sec:question}
+\ReaderSymbol{sec:question}{\id_{S^c}}{Outside identity}{Operator}{The effect acts trivially on the unobserved sites.}{}{sec:question}
+\ReaderSymbol{sec:question}{\min_\lambda}{Optimal randomization}{Minimum}{Minimize the worst expected miss over all probability distributions on the candidate rows.}{}{sec:question}
+
+% passage:common
+\ReaderSymbol{passage:common}{x}{Common miss factor}{Probability}{The same chance of missing an error on each tested register in the comparison with one untouched register.}{}{passage:common}
+
+% sec:one
+\ReaderSymbol{sec:one}{\rho}{Register state}{Density operator}{The state of a register before sites are traced out.}{}{sec:one}
+\ReaderSymbol{sec:one}{\rho_S}{Reduced state}{Density operator}{The state left on the chosen sites after tracing out the others.}{}{sec:one}
+\ReaderSymbol{sec:one}{S}{Tested sites}{Set}{The sites of one register used by the support test.}{}{sec:one}
+\ReaderSymbol{sec:one}{P_S}{Reduced target}{Density operator}{The target state restricted to the tested sites. Its range defines the pass projector.}{}{sec:one}
+\ReaderSymbol{sec:one}{h}{Test size}{Integer}{The number of sites tested in a single register.}{}{sec:one}
+\ReaderSymbol{sec:one}{A_h}{Mean pass operator}{Measurement effect}{The average of the support-test pass projectors for the random choice of $h$ sites.}{}{sec:one}
+\ReaderSymbol{sec:one}{\tau}{Hidden error state}{Density operator}{The uniform mixture of single-site cyclic shifts of the target. It is orthogonal to the target and works for every choice of sites.}{}{sec:one}
+\ReaderUse{sec:patterns}{sec:one}{\tau}
+\ReaderUse{sec:two}{sec:one}{\tau}
+\ReaderUse{sec:promises}{sec:one}{\tau}
+\ReaderSymbol{sec:one}{\tau_S}{Reduced error}{Density operator}{The restriction of the mixture of shifts to the tested sites.}{}{sec:one}
+\ReaderSymbol{sec:one}{U_i}{Cyclic shift}{Unitary operator}{Cycles the basis at site $i$ and leaves all other sites unchanged.}{}{sec:one}
+\ReaderSymbol{sec:one}{i}{Shifted site}{Index}{The site at which a cyclic shift is applied.}{}{sec:one}
+\ReaderSymbol{sec:one}{r}{Extra sites}{Positive integer}{The number tested in addition to the entire opposite half.}{}{sec:one}
+\ReaderSymbol{sec:one}{D}{First half}{Site set}{One half of the register with a fixed cyclic order.}{}{sec:one}
+\ReaderSymbol{sec:one}{E}{Second half}{Site set}{The other half of the register with its own cyclic order.}{}{sec:one}
+\ReaderSymbol{sec:one}{F}{First footprint}{Subset}{Sites of the first half where the chosen basis product has nonidentity factors.}{}{sec:one}
+\ReaderSymbol{sec:one}{G}{Second footprint}{Subset}{Sites of the second half where the second basis product has nonidentity factors.}{}{sec:one}
+\ReaderSymbol{sec:one}{R}{Test interval}{Site set}{The consecutive sites in the first half tested together with the second half.}{}{sec:one}
+\ReaderSymbol{sec:one}{X}{First pass contribution}{Positive operator}{The weighted sum of pass projectors for starts in the first half, restricted to the target's orthogonal complement.}{}{sec:one}
+\ReaderSymbol{sec:one}{Y}{Second pass contribution}{Positive operator}{The corresponding sum of pass projectors for starts in the second half, on the target's orthogonal complement.}{}{sec:one}
+\ReaderSymbol{sec:one}{x_F}{First eigenvalue}{Real number}{The number of starting intervals in the first half avoiding $F$, divided by the register size.}{}{sec:one}
+\ReaderSymbol{sec:one}{y_G}{Second eigenvalue}{Real number}{The number of starting intervals in the second half avoiding $G$, divided by the register size.}{}{sec:one}
+\ReaderSymbol{sec:one}{c}{Spectral bound}{Real number}{The untested fraction, bounding the pass operator on the orthogonal complement of the target.}{}{sec:one}
+\ReaderSymbol{sec:one}{u_+}{Positive part}{Function}{The larger of $u$ and zero.}{}{sec:one}
+\ReaderSymbol{sec:one}{s}{Spectral threshold}{Real number}{The integration variable from zero to the untested fraction.}{}{sec:one}
+\ReaderSymbol{sec:one}{u}{Scalar argument}{Real number}{A real input to the positive-part function.}{}{sec:one}
+\ReaderSymbol{sec:one}{ds}{Integration element}{Differential}{Integration with respect to the spectral threshold.}{}{sec:one}
+\ReaderSymbol{sec:one}{\Tr}{Trace}{Linear functional}{The sum of diagonal entries of an operator in any orthonormal basis.}{}{sec:one}
+\ReaderUse{sec:patterns}{sec:one}{\Tr}
+\ReaderUse{sec:promises}{sec:one}{\Tr}
+
+% passage:matrices
+\ReaderSymbol{passage:matrices}{X}{First matrix}{Local matrix}{The first argument of the normalized trace inner product on matrices at one site.}{}{passage:matrices}
+\ReaderSymbol{passage:matrices}{Y}{Second matrix}{Local matrix}{The second argument of the normalized trace inner product on matrices at one site.}{}{passage:matrices}
+
+% passage:complements
+\ReaderSymbol{passage:complements}{i}{Sites outside the first footprint}{Integer}{The number of sites in the first half outside $F$.}{}{passage:complements}
+\ReaderSymbol{passage:complements}{j}{Sites outside the second footprint}{Integer}{The number of sites in the second half outside $G$.}{}{passage:complements}
+
+% sec:patterns
+\ReaderSymbol{sec:patterns}{P_J}{Pattern projector}{Orthogonal projector}{The tensor product of failure projectors on $J$ and target projectors elsewhere.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\sigma}{Input state}{Density operator}{The joint state of all supplied registers.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{w}{Pattern law}{Probability vector}{A distribution on subsets of registers recording the ideal failures.}{}{sec:patterns}
+\ReaderUse{sec:two}{sec:patterns}{w}
+\ReaderSymbol{sec:patterns}{w_J}{Pattern weight}{Probability}{The probability of the particular failure set $J$ under the pattern law.}{}{sec:patterns}
+\ReaderUse{sec:two}{sec:patterns}{w_J}
+\ReaderSymbol{sec:patterns}{w^*}{Adversarial pattern law}{Probability vector}{A single law whose expected miss is at least the value of the game for every allocation.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{d}{Conditional miss factor}{Function}{The product of the single-register miss factors at the failure locations for a fixed allocation.}{}{sec:patterns}
+\ReaderUse{sec:two}{sec:patterns}{d}
+\ReaderUse{sec:promises}{sec:patterns}{d}
+\ReaderSymbol{sec:patterns}{h}{Allocation}{Integer vector}{A row giving the number of sites assigned to each register within the total budget.}{}{sec:patterns}
+\ReaderUse{sec:two}{sec:patterns}{h}
+\ReaderUse{sec:promises}{sec:patterns}{h}
+\ReaderSymbol{sec:patterns}{\mathcal A}{Feasible allocations}{Finite set}{All allowed site allocations, including the different orders of their entries.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\mathcal W}{Allowed patterns}{Compact convex set}{The permitted distributions over subsets of failed registers.}{}{sec:patterns}
+\ReaderUse{sec:two}{sec:patterns}{\mathcal W}
+\ReaderSymbol{sec:patterns}{V_*}{Pattern game value}{Probability}{The smallest worst expected miss over randomized allocations for the allowed pattern laws.}{}{sec:patterns}
+\ReaderUse{sec:two}{sec:patterns}{V_*}
+\ReaderSymbol{sec:patterns}{\lambda}{Allocation law}{Probability vector}{The distribution on all feasible ordered allocations in the pattern game.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\lambda_h}{Allocation weight}{Probability}{The probability of drawing this ordered allocation.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\sigma_*}{Common alternative}{Density operator}{The joint state formed by placing the hidden error on registers drawn according to the adversarial pattern law.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\mu_0}{Null record law}{Probability measure}{The distribution of all recorded outcomes on the perfect product state.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\mu_1}{Alternative record law}{Probability measure}{The record distribution under the common alternative.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{A_{h_i}}{Mean local pass operator}{Measurement effect}{The pass effect averaged over the random tests of the size assigned to register $i$.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{S_i}{Support in one register}{Site set}{Those sites of the outcome support that lie in register $i$.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{E}{General measurement}{Operator-valued measure}{Assigns a positive effect to each measurable event in the outcome space.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\xi}{Trace measure}{Finite measure}{Takes each outcome event to the trace of its measurement effect.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{T}{Outcome event}{Measurable set}{An event in the measurement outcome space.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{dE/d\xi}{Measurement density}{Operator-valued function}{The density of the measurement with respect to its trace measure. The support bound holds almost everywhere.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\nu}{Residual record law}{Probability measure}{The remaining normalized distribution after the guaranteed null component is removed.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{\bigotimes_i}{Product over registers}{Tensor product}{Combines the indicated operators acting on the separate registers.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{w^*_J}{Worst-law pattern weight}{Probability}{The probability of failure set $J$ under the common adversarial pattern law.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{P_{S_i}}{Reduced target on a register}{Density operator}{The perfect register state restricted to the observed sites of register $i$.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{(\sigma_*)_S}{Reduced alternative}{Density operator}{The common adverse state reduced to the observed sites.}{}{sec:patterns}
+\ReaderSymbol{sec:patterns}{(P^{\otimes N})_S}{Reduced null}{Density operator}{The perfect product state restricted to the observed sites.}{}{sec:patterns}
+
+% sec:two
+\ReaderSymbol{sec:two}{\E}{Expectation}{Average}{Average over the independent marks used to express the miss probability.}{}{sec:two}
+\ReaderSymbol{sec:two}{K}{Mark count}{Random integer}{The number of slots marked independently using their detection probabilities.}{}{sec:two}
+\ReaderSymbol{sec:two}{h'}{Dominating row}{Allocation}{A candidate row whose miss is no larger than the given allocation's at every failure count.}{}{sec:two}
+\ReaderSymbol{sec:two}{x}{First miss factor}{Real number}{One minus the fraction of sites assigned to slot $i$ in the transfer calculation.}{}{sec:two}
+\ReaderSymbol{sec:two}{y}{Second miss factor}{Real number}{One minus the fraction assigned to the other slot in the transfer.}{}{sec:two}
+\ReaderSymbol{sec:two}{h_k}{Size at the other slot}{Integer}{The number of sites assigned to slot $k$ in the transfer.}{}{sec:two}
+\ReaderSymbol{sec:two}{e_j}{Degree j contribution}{Symmetric sum}{The terms using neither transferred slot and taking all $j$ factors from other slots.}{}{sec:two}
+\ReaderSymbol{sec:two}{e_{j-1}}{Degree j minus one contribution}{Symmetric sum}{The sum of products of $j-1$ other miss factors. Its coefficient is the sum of the two changed factors.}{}{sec:two}
+\ReaderSymbol{sec:two}{e_{j-2}}{Degree j minus two contribution}{Symmetric sum}{The sum of products of $j-2$ other miss factors, zero for negative degree.}{}{sec:two}
+\ReaderSymbol{sec:two}{e_\ell}{Symmetric sum}{Polynomial}{The sum of products of $\ell$ distinct miss factors outside the two slots being changed, zero outside the degree range.}{}{sec:two}
+\ReaderSymbol{sec:two}{\ell}{Degree}{Integer}{The number of factors in each product in an elementary symmetric sum.}{}{sec:two}
+\ReaderUse{sec:promises}{sec:two}{\ell}
+
+% sec:promises
+\ReaderSymbol{sec:promises}{M}{Untested slots}{Integer}{The number of registers left untouched by the first row.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{y_i}{Active miss factor}{Probability}{The miss factor of active slot $i$ in the second row.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{z}{Generating variable}{Indeterminate}{Powers of this variable collect the differences of the two miss numerators by failure count.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{e_\ell}{Symmetric sum}{Polynomial}{The elementary symmetric sum of degree $\ell$ in all active miss factors of the second row.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{s}{Ratio index}{Integer}{Indexes the increasing factors in the coefficient comparison.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{\rho_i}{Marginal state}{Density operator}{The state obtained by tracing out every register except register $i$.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{\delta}{Infidelity parameter}{Probability}{The binomial failure probability for the tail promise, or the lower bound on mean failures per register for the mean promise.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{L_N}{All-register miss}{Probability}{The miss probability when all registers fail the ideal measurement.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{y}{Active factors}{Vector}{The list of miss factors on the active slots of the second allocation.}{}{sec:promises}
+\ReaderSymbol{sec:promises}{e_2}{Pair sum}{Polynomial}{The sum of the products over all distinct pairs of active miss factors.}{}{sec:promises}

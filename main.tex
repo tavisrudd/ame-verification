@@ -25,6 +25,7 @@ pdftitle={Two Allocations Suffice for Verifying Absolutely Maximally Entangled S
 \title{Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}
 \author{Tavis Rudd}
 \date{December 2026}
+\input{reader-annotations}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,7 +43,7 @@ Even when every alternative is orthogonal to the target product,
 a single allocation up to permutation need not suffice.
 \end{abstract}
 
-\section{How many registers should we inspect?}\label{sec:question}
+\section{How many registers should we inspect?}\label{sec:question}\ReaderFocus{thm:two-allocations}
 Consider four registers of four qutrits each. In each register we want
 the state
 \[
@@ -137,7 +138,7 @@ If all pass, it rejects with probability \(\alpha\).
 One alternative bounds the performance of every allowed measurement
 at every \(\alpha\) for this budget. There are instances in which neither
 single allocation, even up to permutation, suffices for any \(\alpha<1\).
-\end{theorem}
+\end{theorem}\uses{lem:patterns,lem:transfer}\ReaderInteractive{allocation}
 
 The verifier in the theorem uses separate tests. Its competitor can
 couple registers in a single measurement and even change the allocation
@@ -147,8 +148,8 @@ before knowing which measurement the verifier will choose. This gives
 the converse. The reduction to two rows then rests on a transfer of
 sites that never increases the miss probability at any count.
 
-\subsection{Related work}\label{sec:related}
-Zhu and Hayashi~\cite[Sections V--VI]{ZH} test all but one of a
+\subsection{Related work}\label{sec:related}\ReaderCites{ZH,LZH,CLS,Rudd}
+\ReaderScope{passage:common}{Common miss factor}Zhu and Hayashi~\cite[Sections V--VI]{ZH} test all but one of a
 permutation-invariant collection of systems to certify the remaining
 system. Their occupation numbers give an exact instance of
 \eqref{eq:miss}. With one register untouched and a common miss factor
@@ -156,7 +157,7 @@ system. Their occupation numbers give an exact instance of
 \[
  \frac{N-j}{N}x^j+\frac{j}{N}x^{j-1},
 \]
-according as the untouched register is good or bad. Li, Zhu and
+according as the untouched register is good or bad. \ReaderScopeEnd{}Li, Zhu and
 Hayashi~\cite[Methods, Eqs.~(23)--(27)]{LZH} realize every exchangeable
 binary error law and describe the one-sided tests that produce the
 observed failures. Here we decide whether to reject the whole input.
@@ -209,8 +210,8 @@ Test the \(r\) consecutive sites starting there in its half, together
 with the entire opposite half.
 
 \paragraph{One half at a time.}
-Choose a basis of local matrices orthonormal for
-\(q^{-1}\Tr(X^*Y)\), with identity first. Apply the tensor products
+\ReaderScope{passage:matrices}{Local matrix basis}Choose a basis of local matrices orthonormal for
+\(q^{-1}\Tr(X^*Y)\), with identity first. \ReaderScopeEnd{}Apply the tensor products
 of these matrices on \(D\) to \(\psi\). Maximal mixing on \(D\)
 makes the resulting \(q^{2m}\) vectors orthonormal, hence a basis
 of the full space. A vector has footprint \(F\subseteq D\) where
@@ -233,7 +234,7 @@ The first basis diagonalizes \(X\). Its eigenvalue \(x_F\) is the
 number of intervals contained in \(D\setminus F\), divided by \(n\).
 The second basis gives eigenvalues \(y_G\) for \(Y\).
 
-If \(|F|+|G|\le m\), the corresponding vectors in the two bases
+\ReaderScope{passage:complements}{Sizes outside the footprints}If \(|F|+|G|\le m\), the corresponding vectors in the two bases
 are orthogonal. Their inner product is a normalized trace on their
 combined footprint, with at least one traceless factor. Otherwise put
 \(i=m-|F|\), \(j=m-|G|\). Then \(i+j\le m-1\). A proper subset
@@ -244,7 +245,7 @@ of length \(r\), by splitting it into consecutive runs. Thus
              \le\frac{m-r}{n}=:c,
  \qquad u_+=\max(u,0).
 \]
-Consequently the spectral subspaces \(X>s\) and \(Y>c-s\) are
+\ReaderScopeEnd{}Consequently the spectral subspaces \(X>s\) and \(Y>c-s\) are
 orthogonal for every \(0\le s\le c\). Each operator has spectrum
 in \([0,c]\), by the same interval count. Integrating the sum of the
 two spectral projections gives
@@ -280,7 +281,7 @@ The optimal worst-case detection probability is \(1-(1-\alpha)V_*\).
 There is an allowed alternative \(\sigma_*\) such that the full outcome
 laws \(\mu_0,\mu_1\) under the null and \(\sigma_*\) satisfy
 \(\mu_1\ge V_*\mu_0\) for every permitted measurement.
-\end{lemma}
+\end{lemma}\uses{lem:one-copy}
 
 \begin{proof}
 For fixed \(h\), sample the tests of Lemma~\ref{lem:one-copy}
@@ -346,7 +347,7 @@ can thin the detections of the optimal zero-false-alarm verifier to
 probability \(1-V_*\). The thinning probability may depend on the
 alternative.
 
-\section{Why two rows suffice}\label{sec:two}
+\section{Why two rows suffice}\label{sec:two}\ReaderCites{ZH}
 We use permutation averaging as in the occupation calculation
 of~\cite[Section V]{ZH}. For our count promise take \(\mathcal W\)
 to consist
@@ -462,7 +463,7 @@ sizes. The argument imposes no particular implementation of the
 randomness.
 \end{example}
 
-\section{What the promise changes}\label{sec:promises}
+\section{What the promise changes}\label{sec:promises}\ReaderCites{ZHshort}
 The miss \(L_j(h)\) decreases weakly with \(j\). Couple all uniform
 subsets as initial segments of one random order in \eqref{eq:avoid}.
 Thus if \(\Cset\) contains a law whose upper tails are no larger
@@ -480,7 +481,7 @@ is at least as good as the first exactly when
 \]
 At \(j=M+1\) the first row wins strictly. For larger counts both miss
 probabilities are zero.
-\end{corollary}
+\end{corollary}\uses{thm:two-allocations}
 
 \begin{proof}
 If \(b>m\), the second row simply adds a test on \(b\) sites to
@@ -524,7 +525,7 @@ at least \(\delta\). If instead only the mean count is at least
 \]
 This second formula also holds for arbitrary joint states with
 infidelity at least \(\delta\) in each register.
-\end{corollary}
+\end{corollary}\uses{lem:patterns,thm:two-allocations}
 
 \begin{proof}
 For the first promise the binomial law itself is worst. Generate its

@@ -1,0 +1,26 @@
+{
+  "context": "You can inspect nine sites across four registers of four sites each. Should you test two registers in full or three in part? For an [absolutely maximally entangled](term:ame) target on an even number of sites, the best test for any total budget needs at most two ways of spending it, even when the registers are entangled with one another.",
+  "results": [
+    ["thm:two-allocations", "A budget on the sites touched by each outcome, with a prescribed false-alarm limit."],
+    ["lem:one-copy", "How well an error can hide on one register."],
+    ["cor:switch", "How the best allocation changes with the minimum number of errors."],
+    ["cor:promises", "What changes when only the mean number of errors is known."]
+  ],
+  "matters": [
+    "The verifier knows a constraint on the number of registers that would fail an ideal test. It never sees that count. Even a [joint measurement](result:lem:patterns) across registers cannot beat a well-chosen mixture of separate tests.",
+    "Sometimes both allocations are essential. In the [nine-site example](result:ex:orthogonal), the source always supplies a state orthogonal to the target product. Committing to either allocation still gives the source a better chance of escaping detection."
+  ],
+  "figure": {
+    "title": "When should you mix the two tests?",
+    "text": "Vary the chance of testing two full registers. The higher line gives the worst chance of missing every error. Try to bring it as low as possible, then check your choice against the [exact solution](result:ex:orthogonal)."
+  },
+  "terms": {
+    "ame": {
+      "title": "Absolutely maximally entangled state",
+      "text": "For a pure state on twice as many sites as you inspect, every choice of half the sites looks completely random. In the four-qutrit example, even a shift on one site leaves every pair looking unchanged. Inspect three sites chosen uniformly and the support test detects any orthogonal error with probability at least 3/4.",
+      "pictures": [{"image":"terms/ame-state.webp","alt":"A three by three grid with one of each colour and each shape in every row and column. Each colour occurs with each shape once.","caption":"Each cell contributes one term of equal amplitude. The four qutrits record the row, column, colour and shape. Any two of those labels determine the cell."}],
+      "more":{"text":"The related rigidity paper","url":"https://tavisrudd.github.io/ame-lu/ame-lu.pdf"}
+    }
+  },
+  "related": [{"paper":"ame-lu","relation":"The complementary tests on just over half the sites are the starting point for the single-register bound."}]
+}
