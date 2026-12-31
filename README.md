@@ -10,7 +10,7 @@ A verifier can inspect nine sites across four registers of four sites each. Shou
 
 ## Rebuild
 
-Run `nix develop .#manuscript --command make pdf` to rebuild the paper. Run `nix develop .#manuscript --command make check` to rebuild it in a temporary directory and compare it byte for byte with the included PDF.
+Run `nix develop path:./toolchain#manuscript --command make pdf` to rebuild the paper. Run `nix develop path:./toolchain#manuscript --command make check` to rebuild it in a temporary directory and compare it byte for byte with the included PDF.
 
 ## AI assistance
 
